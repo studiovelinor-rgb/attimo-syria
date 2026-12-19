@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://studiovelinor-rgb.github.io/attimo-syria/sitemap.xml
