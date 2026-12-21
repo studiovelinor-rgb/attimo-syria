@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "note": "عدّل price (نص مثل \"45$\") و available (true/false) ثم ارفع الملف. التطبيق يحدّث نفسه.",
+  "products": [
+    {
+      "id": "moscow",
+      "name_ar": "معسل اتيمو أمسيات موسكو",
+      "name_en": "Moscow Evenings",
+      "category": "molasses",
+      "color": "#7b72ff",
+      "image": "assets/img/products/moscow.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "apple",
+      "name_ar": "معسل اتيمو التفاحتين",
+      "name_en": "Double Apple",
+      "category": "molasses",
+      "color": "#e0262b",
+      "image": "assets/img/products/apple.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "gum",
+      "name_ar": "معسل اتيمو العلكة",
+      "name_en": "Gum",
+      "category": "molasses",
+      "color": "#2fb3e8",
+      "image": "assets/img/products/gum.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "grapemint",
+      "name_ar": "معسل اتيمو عنب بنعناع",
+      "name_en": "Grape Mint",
+      "category": "molasses",
+      "color": "#4cc13a",
+      "image": "assets/img/products/grapemint.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "love",
+      "name_ar": "معسل اتيمو الحب",
+      "name_en": "Love",
+      "category": "molasses",
+      "color": "#a35cff",
+      "image": "assets/img/products/love.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "mango",
+      "name_ar": "معسل اتيمو مانجو مثلج",
+      "name_en": "Iced Mango",
+      "category": "molasses",
+      "color": "#f5a623",
+      "image": "assets/img/products/mango.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "mint",
+      "name_ar": "معسل اتيمو النعناع",
+      "name_en": "Mint",
+      "category": "molasses",
+      "color": "#2fb14f",
+      "image": "assets/img/products/mint.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "grape",
+      "name_ar": "معسل اتيمو عنب",
+      "name_en": "Grape",
+      "category": "molasses",
+      "color": "#a6d62c",
+      "image": "assets/img/products/grape.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "lemonmint",
+      "name_ar": "معسل اتيمو ليمون بنعناع",
+      "name_en": "Lemon With Mint",
+      "category": "molasses",
+      "color": "#f2c40f",
+      "image": "assets/img/products/lemonmint.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "cig_slims",
+      "name_ar": "اتيمو سليمز",
+      "name_en": "ATTIMO Slims",
+      "category": "cigarettes",
+      "color": "#d4a84b",
+      "image": "assets/img/cigs/slims.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "cig_classic",
+      "name_ar": "اتيمو كلاسيك آند بلو",
+      "name_en": "ATTIMO Classic & Blue",
+      "category": "cigarettes",
+      "color": "#d4a84b",
+      "image": "assets/img/cigs/classic.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "cig_capsule",
+      "name_ar": "اتيمو سوبر سليم كبسولة",
+      "name_en": "Super Slim Capsule",
+      "category": "cigarettes",
+      "color": "#d4a84b",
+      "image": "assets/img/cigs/capsule.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    },
+    {
+      "id": "cig_doublemix",
+      "name_ar": "اتيمو كينج سايز دبل ميكس",
+      "name_en": "King Size Double Mix",
+      "category": "cigarettes",
+      "color": "#d4a84b",
+      "image": "assets/img/cigs/doublemix.jpg",
+      "unit": "كرتونة",
+      "price": null,
+      "available": true
+    }
+  ]
+}

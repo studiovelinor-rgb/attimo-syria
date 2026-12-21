@@ -1,0 +1,71 @@
+name: Build Android APK
+
+on:
+  push:
+    paths:
+      - "app/**"
+      - "app-products.json"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android project
+        working-directory: app
+        run: |
+          cp ../app-products.json assets/data/products.json
+          cp pubspec.yaml /tmp/pubspec.yaml.bak
+          cp lib/main.dart /tmp/main.dart.bak
+          flutter create --platforms=android --org sy.attimo --project-name attimo_agent .
+          cp /tmp/pubspec.yaml.bak pubspec.yaml
+          cp /tmp/main.dart.bak lib/main.dart
+          python3 - <<'EOF'
+          import re
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p, encoding='utf-8').read()
+          extra = ('<uses-permission android:name="android.permission.INTERNET"/>\n'
+                   '    <queries>\n'
+                   '        <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent>\n'
+                   '        <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="tel"/></intent>\n'
+                   '    </queries>\n'
+                   '    <application')
+          s = s.replace('<application', extra, 1)
+          s = re.sub(r'android:label="[^"]*"', 'android:label="ATTIMO اتيمو"', s, count=1)
+          open(p, 'w', encoding='utf-8').write(s)
+          EOF
+
+      - name: Build release APK
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk ../attimo.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: attimo-apk
+          path: attimo.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: ATTIMO app build ${{ github.run_number }}
+          files: attimo.apk
